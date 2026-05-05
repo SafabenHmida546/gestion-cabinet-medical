@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Système de Gestion Cabinet Médical</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        h1 { color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+        .section { margin-bottom: 20px; padding: 15px; border-left: 5px solid #3498db; background: #ebf5fb; }
+        label { display: block; margin-top: 10px; font-weight: bold; }
+        input, textarea, select { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+        button { background-color: #27ae60; color: white; padding: 12px 20px; border: none; border-radius: 5px; cursor: pointer; margin-top: 15px; font-size: 16px; width: 100%; }
+        button:hover { background-color: #219150; }
+        #status { margin-top: 20px; font-weight: bold; color: #27ae60; text-align: center; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Cabinet Médical - Interface de Consultation</h1>
+    
+    <div class="section">
+        <strong>CU X : Gérer Consultation</strong><br>
+        <small>Acteur : Médecin</small>
+    </div>
+
+    <form id="consultForm">
+        <label for="patient">Patient :</label>
+        <input type="text" id="patient" placeholder="Nom du patient..." required>
+
+        <label for="constantes">Constantes (Tension, Poids) :</label>
+        <input type="text" id="constantes" placeholder="Ex: 12/8 - 75kg">
+
+        <label for="diag">Diagnostic & Observations :</label>
+        <textarea id="diag" rows="5" placeholder="Saisissez le diagnostic ici..." required></textarea>
+
+        <button type="button" onclick="enregistrerConsultation()">Valider l'enregistrement</button>
+    </form>
+
+    <div id="status"></div>
+</div>
+
+<script>
+    function enregistrerConsultation() {
+        const patient = document.getElementById('patient').value;
+        const diag = document.getElementById('diag').value;
+
+        if (patient && diag) {
+            document.getElementById('status').innerText = "✓ Consultation de " + patient + " enregistrée avec succès dans le système !";
+            document.getElementById('consultForm').reset();
+        } else {
+            alert("Veuillez remplir les champs obligatoires.");
+        }
+    }
+</script>
+
+</body>
+</html>
